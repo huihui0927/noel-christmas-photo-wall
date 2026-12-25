@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
-<title>NOËL — Gesture Christmas Photo Wall</title>
+<title>NOËL 2026 — Clean Photo Gallery</title>
 <style>
 :root{--gold:#e8c887;--gold2:#b98b4b;--ink:#05080d;--muted:#9ba4ad}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;min-height:100dvh;overflow:hidden;background:var(--ink);color:#f7f0df;font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
@@ -31,17 +31,12 @@ input[type=file]{display:none}.status{position:fixed;z-index:5;left:30px;bottom:
 #toast{position:fixed;z-index:10;top:22%;left:50%;transform:translate(-50%,-10px);opacity:0;transition:.35s;padding:10px 18px;background:rgba(6,12,17,.88);border:1px solid rgba(232,200,135,.3);color:#ead6a9;font-size:11px;letter-spacing:.15em;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
 #loader{position:fixed;z-index:20;inset:0;display:grid;place-items:center;background:#05080d;transition:opacity .8s}.loader-inner{text-align:center}.loader-star{font-size:30px;color:var(--gold);animation:pulse 2s infinite}.loader-title{font:20px Georgia,serif;letter-spacing:.3em;margin:18px 0 8px}.loader-sub{font-size:9px;color:#77818a;letter-spacing:.2em}@keyframes pulse{50%{opacity:.35;transform:scale(.9)}}
 #photoCount{color:#b7a27a}
-#photoViewer{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:5vh 5vw;background:rgba(2,5,9,.9);backdrop-filter:blur(14px)}
-#photoViewer.open{display:flex}#photoViewer img{display:block;max-width:min(88vw,1100px);max-height:82vh;width:auto;height:auto;object-fit:contain;box-shadow:0 18px 70px rgba(0,0,0,.6);border:1px solid rgba(232,200,135,.45);background:#10151a}
-.viewer-close,.viewer-prev,.viewer-next{position:absolute;z-index:2;background:rgba(8,13,18,.9);border:1px solid rgba(232,200,135,.45);color:#f2dfb8;padding:12px 16px}
-.viewer-close{top:22px;right:24px}.viewer-prev{left:24px;top:50%;transform:translateY(-50%)}.viewer-next{right:24px;top:50%;transform:translateY(-50%)}#viewerCaption{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.2em;color:#e6d2a8}
 @media(max-width:700px){
 .topbar{padding:13px 14px}.top-right{display:none}.brand h1{font-size:25px}.brand p{font-size:7px}
 .panel{right:10px;top:82px;bottom:auto;transform:none;width:148px;padding:9px;background:rgba(5,10,15,.8)}.panel-title{font-size:8px;margin-bottom:7px}.panel .control{font-size:8px;padding:5px 0}.key{font-size:8px;padding:2px 4px}
 .hint{top:78px;left:50%;max-width:70vw;white-space:normal;font-size:10px;text-align:center}.status{left:12px;bottom:68px;font-size:7px}
 .actions{left:0;right:0;bottom:0;transform:none;width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:9px 10px calc(9px + env(safe-area-inset-bottom));gap:7px;background:linear-gradient(180deg,transparent,rgba(2,5,9,.96) 25%);-webkit-overflow-scrolling:touch;scrollbar-width:none}.actions::-webkit-scrollbar{display:none}.actions button,.actions .upload-label{flex:0 0 auto;padding:10px 12px;font-size:9px;white-space:nowrap;min-height:40px}
 #cameraBox{left:10px;top:auto;bottom:65px;width:104px;transform:none}.blessing{bottom:62px;max-width:90vw;white-space:normal;text-align:center;font-size:14px;letter-spacing:.1em}.blessing-editor{left:10px;top:auto;bottom:112px;transform:none;max-width:calc(100vw - 20px)}.blessing-editor input{width:min(48vw,170px)}
-#photoViewer{padding:54px 10px 64px}#photoViewer img{max-width:96vw;max-height:78vh}.viewer-close{top:10px;right:10px;padding:9px 12px}.viewer-prev{left:8px;top:auto;bottom:12px;transform:none;padding:9px 12px}.viewer-next{right:8px;top:auto;bottom:12px;transform:none;padding:9px 12px}#viewerCaption{bottom:23px;font-size:8px}
 }
 @media(max-height:620px){.panel{top:auto;bottom:86px;transform:none}.hint{top:82px}.topbar{padding-top:15px}.status{bottom:16px}}
 </style>
@@ -69,7 +64,7 @@ input[type=file]{display:none}.status{position:fixed;z-index:5;left:30px;bottom:
  <label class="upload-label" for="photoInput">＋ 添加照片</label><input id="photoInput" type="file" accept="image/*" multiple>
  <button id="cameraBtn">✋ 开启手势</button><button id="treeBtn" class="primary">✦ 聚合圣诞树</button><button id="scatterBtn">✧ 星云散开</button><button id="galleryBtn">▦ 照片墙</button><button id="musicBtn">♫ 开启音乐</button><button id="fxBtn">✧ 烟花</button><button id="saveBtn">↓ 保存画面</button>
 </div>
-<div id="photoViewer" aria-hidden="true"><button class="viewer-close" id="viewerClose">✕ 关闭</button><button class="viewer-prev" id="viewerPrev">‹ 上一张</button><img id="viewerImage" alt="高清回忆照片" decoding="async"><button class="viewer-next" id="viewerNext">下一张 ›</button><div id="viewerCaption">MEMORY 01 / 01</div></div><div id="toast"></div>
+<div id="toast"></div>
 <div id="loader"><div class="loader-inner"><div class="loader-star">✦</div><div class="loader-title">MERRY CHRISTMAS</div><div class="loader-sub">PREPARING YOUR LITTLE UNIVERSE</div></div></div>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
@@ -190,7 +185,7 @@ const orbitCount=1150,orbitPos=new Float32Array(orbitCount*3),orbitData=[];
 for(let i=0;i<orbitCount;i++){const t=Math.random(),a=t*Math.PI*2*5.5, y=-4.8+t*9.5, r=(1-t)*3.5+.35+(Math.random()-.5)*.35;orbitPos[i*3]=Math.cos(a)*r;orbitPos[i*3+1]=y;orbitPos[i*3+2]=Math.sin(a)*r;orbitData.push({a,r,y,s:.5+Math.random()*1.6});}
 const orbitGeo=new THREE.BufferGeometry();orbitGeo.setAttribute('position',new THREE.BufferAttribute(orbitPos,3));
 const orbitMotes=new THREE.Points(orbitGeo,new THREE.PointsMaterial({color:0xffd98c,size:.055,transparent:true,opacity:.88,blending:THREE.AdditiveBlending,depthWrite:false}));root.add(orbitMotes);
-let photoMeshes=[],photoUrls=[],mode='tree',focusIndex=-1,rotationTarget=0,handRotation=0,gestureEnabled=false,handLandmarker=null,lastVideoTime=-1,lastGestureAt=0,gestureLabel='—',lastHandX=.5,autoRotate=true;
+let photoMeshes=[],photoUrls=[],mode='tree',focusReturnMode='tree',focusIndex=-1,rotationTarget=0,handRotation=0,gestureEnabled=false,handLandmarker=null,lastVideoTime=-1,lastGestureAt=0,gestureLabel='—',lastHandX=.5,autoRotate=true;
 let cameraTargetZ=19,handSpanBaseline=0,handZoom=1,fireworks=[];
 let lastHandsAt=0,lastDiscreteGesture='neutral',pinchLatched=false;
 const raycaster=new THREE.Raycaster();
@@ -206,18 +201,21 @@ function makePhotoTexture(img){
  ctx.strokeStyle='rgba(153,119,66,.55)';ctx.lineWidth=2;ctx.strokeRect(7,7,c.width-14,c.height-14);
  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;return tex;
 }
-function addPhoto(img,url){
+function addPhoto(img,url,isDemo=false){
  const tex=makePhotoTexture(img),mat=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true,toneMapped:false});
  const aspect=(img.naturalWidth||img.width)/(img.naturalHeight||img.height),cardH=1.48,cardW=THREE.MathUtils.clamp(cardH*aspect,.88,1.72);
  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(cardW,cardH),mat);
+ // A restrained gold backing plane appears only while this photo is selected.
+ const focusFrame=new THREE.Mesh(new THREE.PlaneGeometry(cardW+0.13,cardH+0.13),new THREE.MeshBasicMaterial({color:0xe8c887,transparent:true,opacity:0,side:THREE.DoubleSide,toneMapped:false,depthWrite:false}));
+ focusFrame.position.z=-.025;mesh.add(focusFrame);
  const i=photoMeshes.length,y=4.25-(i%10)*.91,rad=2.65-(i%10)*.24,a=i*2.39996;
- mesh.userData={tree:new THREE.Vector3(Math.cos(a)*rad,y,Math.sin(a)*rad),scatter:new THREE.Vector3((Math.random()-.5)*12,(Math.random()-.5)*9,(Math.random()-.5)*5),gallery:new THREE.Vector3(((i%5)-2)*2.5,2.8-Math.floor(i/5)*2.7,0),index:i};
+ mesh.userData={tree:new THREE.Vector3(Math.cos(a)*rad,y,Math.sin(a)*rad),scatter:new THREE.Vector3((Math.random()-.5)*12,(Math.random()-.5)*9,(Math.random()-.5)*5),gallery:new THREE.Vector3(((i%5)-2)*2.5,2.8-Math.floor(i/5)*2.7,0),index:i,focusFrame,isDemo};
  mesh.position.copy(mesh.userData.tree);mesh.lookAt(camera.position);root.add(mesh);photoMeshes.push(mesh);photoUrls.push(url||img.src||'');$('photoCount').textContent=photoMeshes.length+' MEMORIES';return mesh;
 }
 function loadImageFile(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{addPhoto(img,url);resolve()};img.onerror=reject;img.src=url})}
 function addDemoPhotos(){
  const demoColors=['#5b766a','#9d7354','#63788b','#8c5e62','#65765d','#b08c60'];
- demoColors.forEach((col,i)=>{const c=document.createElement('canvas');c.width=420;c.height=520;const x=c.getContext('2d');x.fillStyle='#eee3ce';x.fillRect(0,0,420,520);x.fillStyle=col;x.fillRect(25,25,370,400);x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(210,180,90,0,Math.PI*2);x.fill();x.fillStyle='#f6ead2';x.font='italic 28px Georgia';x.textAlign='center';x.fillText(['Winter','Together','Moments','Wonder','Home','Forever'][i],210,470);const img=new Image();const demoUrl=c.toDataURL('image/jpeg',.94);img.onload=()=>addPhoto(img,demoUrl);img.src=demoUrl})
+ demoColors.forEach((col,i)=>{const c=document.createElement('canvas');c.width=420;c.height=520;const x=c.getContext('2d');x.fillStyle='#eee3ce';x.fillRect(0,0,420,520);x.fillStyle=col;x.fillRect(25,25,370,400);x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(210,180,90,0,Math.PI*2);x.fill();x.fillStyle='#f6ead2';x.font='italic 28px Georgia';x.textAlign='center';x.fillText(['Winter','Together','Moments','Wonder','Home','Forever'][i],210,470);const img=new Image();const demoUrl=c.toDataURL('image/jpeg',.94);img.onload=()=>addPhoto(img,demoUrl,true);img.src=demoUrl})
 }
 function launchFirework(x=(Math.random()-.5)*7,y=Math.random()*5-1,z=(Math.random()-.5)*3){
  const count=115,geo=new THREE.BufferGeometry(),pos=new Float32Array(count*3),vel=[];
@@ -254,24 +252,19 @@ function stopMusic(){musicEnabled=false;if(musicTimer)clearInterval(musicTimer);
 $('musicBtn').onclick=()=>musicEnabled?stopMusic():startMusic();
 $('applyBlessing').onclick=()=>{$('blessing').firstChild.textContent=$('blessingInput').value.trim()||'愿每一份热爱，都有温暖回应。';toast('祝福文字已更新')};
 function setMode(next){
- closePhotoViewer();mode=next;focusIndex=-1;
+ mode=next;focusIndex=-1;focusReturnMode=next;
  if(next==='tree'){$('hint').textContent='A tree of light, a wall of memories.';toast('圣诞树已聚合')}
  if(next==='scatter'){$('hint').textContent='Let your memories drift into the universe.';toast('星云散开')}
  if(next==='gallery'){$('hint').textContent='Every photograph holds a little piece of time.';toast('照片墙模式')}
 }
-function showPhotoViewer(){
- const url=photoUrls[focusIndex];if(!url)return;
- $('viewerImage').src=url;$('viewerCaption').textContent=`MEMORY ${String(focusIndex+1).padStart(2,'0')} / ${String(photoMeshes.length).padStart(2,'0')}`;
- $('photoViewer').classList.add('open');$('photoViewer').setAttribute('aria-hidden','false');
-}
-function closePhotoViewer(){$('photoViewer').classList.remove('open');$('photoViewer').setAttribute('aria-hidden','true')}
 function focusPhoto(i){
- if(!photoMeshes.length)return;focusIndex=(i+photoMeshes.length)%photoMeshes.length;mode='focus';
- $('hint').textContent='A moment, held a little closer.';showPhotoViewer();toast('正在查看高清照片 '+(focusIndex+1));
+ if(!photoMeshes.length)return;
+ if(mode!=='focus')focusReturnMode=mode;
+ focusIndex=(i+photoMeshes.length)%photoMeshes.length;mode='focus';
+ $('hint').textContent='A moment, held a little closer.';
+ toast('已突出显示照片 '+(focusIndex+1)+' / '+photoMeshes.length);
 }
-function stepPhotoViewer(delta){if(!photoMeshes.length)return;focusIndex=(focusIndex+delta+photoMeshes.length)%photoMeshes.length;showPhotoViewer()}
-$('viewerClose').onclick=closePhotoViewer;$('viewerPrev').onclick=()=>stepPhotoViewer(-1);$('viewerNext').onclick=()=>stepPhotoViewer(1);
-$('photoViewer').addEventListener('click',e=>{if(e.target===$('photoViewer'))closePhotoViewer()});
+
 function focusAtVideoPoint(nx,ny){
  if(!photoMeshes.length)return;
  // Camera preview is mirrored, so mirror the normalized X coordinate as well.
@@ -289,7 +282,18 @@ function focusAtVideoPoint(nx,ny){
  if(best>=0)focusPhoto(best);
 }
 function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1500)}
-$('photoInput').addEventListener('change',async e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));for(const f of files)await loadImageFile(f);toast('已添加 '+files.length+' 张照片');e.target.value=''});
+function removeDemoPhotos(){
+ // Remove only generated sample cards; keep all photos uploaded by the user.
+ const keepMeshes=[],keepUrls=[];
+ photoMeshes.forEach((m,i)=>{
+  if(m.userData.isDemo){root.remove(m);m.geometry.dispose();m.material.map?.dispose();m.material.dispose();m.userData.focusFrame?.geometry.dispose();m.userData.focusFrame?.material.dispose();}
+  else{m.userData.index=keepMeshes.length;keepMeshes.push(m);keepUrls.push(photoUrls[i]);}
+ });
+ photoMeshes=keepMeshes;photoUrls=keepUrls;
+ photoMeshes.forEach((m,i)=>{const y=4.25-(i%10)*.91,rad=2.65-(i%10)*.24,a=i*2.39996;m.userData.tree.set(Math.cos(a)*rad,y,Math.sin(a)*rad);m.userData.gallery.set(((i%5)-2)*2.5,2.8-Math.floor(i/5)*2.7,0)});
+ focusIndex=-1;if(mode==='focus')setMode('tree');$('photoCount').textContent=photoMeshes.length+' MEMORIES';
+}
+$('photoInput').addEventListener('change',async e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));if(files.length){removeDemoPhotos();for(const f of files)await loadImageFile(f);toast('已添加 '+files.length+' 张照片');}e.target.value=''});
 $('treeBtn').onclick=()=>setMode('tree');$('scatterBtn').onclick=()=>setMode('scatter');$('galleryBtn').onclick=()=>setMode('gallery');
 $('saveBtn').onclick=()=>{composer.render();const a=document.createElement('a');a.download='NOEL-Christmas-Memories.png';a.href=renderer.domElement.toDataURL('image/png');a.click();toast('画面已保存')};
 let drag=false,px=0;renderer.domElement.addEventListener('pointerdown',e=>{drag=true;px=e.clientX});addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(drag){rotationTarget+=(e.clientX-px)*.008;px=e.clientX}});
@@ -386,18 +390,21 @@ function animate(){
  star.rotation.y=t*.45;star.rotation.z=Math.sin(t*.8)*.12;star.scale.setScalar(1+.07*Math.sin(t*2.3));starHalo.rotation.z=-t*.12;starHalo.material.opacity=.52+.25*(.5+.5*Math.sin(t*2));starRays.rotation.z=t*.08;
  garlandBulbs.forEach((b,i)=>{const pulse=.72+.42*(.5+.5*Math.sin(t*3.1+i*.47));b.scale.setScalar((i%7===0?1.45:1)*pulse)});
  hanging.forEach((g,i)=>{g.rotation.z=Math.sin(t*1.2+i)*.08;g.rotation.x=Math.cos(t*.9+i)*.05});
+ const photoLayout=mode==='focus'?focusReturnMode:mode;
  photoMeshes.forEach((m,i)=>{
   let target=m.userData.tree;
-  if(mode==='scatter')target=m.userData.scatter;
-  if(mode==='gallery')target=m.userData.gallery;
-  if(mode==='focus'){if(i===focusIndex){target=new THREE.Vector3(3.55,.15,4.15)}else target=m.userData.scatter.clone().multiplyScalar(.58)}
+  if(photoLayout==='scatter')target=m.userData.scatter;
+  if(photoLayout==='gallery')target=m.userData.gallery;
   m.position.lerp(target,.065);
   const focused=mode==='focus'&&i===focusIndex;
-  const s=focused?2.65:(mode==='gallery'?1.02:mode==='scatter'?.76:.94);
-  m.scale.lerp(new THREE.Vector3(s,s,s),.08);
+  const baseScale=photoLayout==='gallery'?1.02:photoLayout==='scatter'?.76:.94;
+  const s=focused?baseScale*1.28:baseScale;
+  m.scale.lerp(new THREE.Vector3(s,s,s),.12);
   m.lookAt(camera.position);
-  m.material.opacity=mode==='focus'&&!focused?.12:1;
+  m.material.opacity=1;
   m.material.transparent=true;
+  const frameTarget=focused?.34:0;
+  m.userData.focusFrame.material.opacity+=(frameTarget-m.userData.focusFrame.material.opacity)*.16;
   m.rotation.z=Math.sin(t*.55+i)*.025;
  });
  const sp=snowGeo.attributes.position.array;for(let i=0;i<snowCount;i++){sp[i*3+1]-=snowVel[i];sp[i*3]+=.004*Math.sin(t+i);if(sp[i*3+1]<-10){sp[i*3+1]=10;sp[i*3]=(Math.random()-.5)*28}}snowGeo.attributes.position.needsUpdate=true;
